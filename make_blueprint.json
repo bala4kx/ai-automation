@@ -1,45 +1,36 @@
 {
-  "name": "Task 3 - AI Vision Invoice Scanner & Accounting Sync",
-  "description": "Reference Make.com scenario: watches Google Drive or Gmail for incoming PDF/image invoices, extracts structured fields via OpenAI/Gemini Vision, parses JSON, and appends a row to Google Sheets.",
+  "name": "Task 4 (Capstone) - End-to-End Multi-Agent Enterprise Operations System",
+  "description": "Reference Make.com multi-agent scenario: Client Intake -> Contract Generation -> Payment Webhook -> Slack Channel -> Weekly Executive Digest.",
   "flow": [
     {
       "id": 1,
-      "module": "google-drive:watchFiles",
-      "name": "Google Drive / Gmail Watch PDF",
-      "description": "Triggers when a new invoice PDF or receipt image is uploaded to the Invoices folder or received via email.",
-      "outputs": ["fileId", "fileName", "data"]
+      "module": "openai-gpt-3:CreateCompletion",
+      "name": "Client Intake Agent",
+      "description": "Classifies incoming client onboarding request into tier (Enterprise/Growth/Starter) and priority."
     },
     {
       "id": 2,
-      "module": "openai-gpt-3:CreateCompletionWithVision",
-      "name": "OpenAI / Gemini Vision Extract",
-      "description": "Extracts vendor, invoice_date, invoice_number, line_items, tax_amount, and total_amount as structured JSON.",
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "response_format": "json_object"
-      }
+      "module": "google-docs:createDocumentFromTemplate",
+      "name": "Contract Generation Agent",
+      "description": "Generates a customized client onboarding agreement from intake metadata."
     },
     {
       "id": 3,
-      "module": "json:ParseJSON",
-      "name": "Parse JSON",
-      "description": "Parses the Vision API JSON output into mappable fields.",
-      "outputs": ["vendor", "invoice_date", "invoice_number", "line_items[]", "tax_amount", "total_amount"]
+      "module": "stripe:watchEvents",
+      "name": "Payment Verification Agent",
+      "description": "Verifies payment webhook status, transaction ID, and amount against contract value."
     },
     {
       "id": 4,
-      "module": "google-sheets:addRow",
-      "name": "Google Sheets Add Row",
-      "description": "Appends the extracted invoice record to the Accounting Log spreadsheet.",
-      "mapping": {
-        "Source File": "{{1.fileName}}",
-        "Vendor": "{{3.vendor}}",
-        "Invoice Date": "{{3.invoice_date}}",
-        "Invoice Number": "{{3.invoice_number}}",
-        "Line Items": "{{join(3.line_items; ' | ')}}",
-        "Tax Amount": "{{3.tax_amount}}",
-        "Total Amount": "{{3.total_amount}}"
-      }
+      "module": "slack:CreateChannel",
+      "name": "Slack Ops Agent",
+      "description": "Creates a dedicated #client-<company> channel and posts the kickoff summary."
+    },
+    {
+      "id": 5,
+      "module": "openai-gpt-3:CreateCompletion",
+      "name": "Weekly Executive Digest Agent",
+      "description": "Aggregates weekly onboarded clients and verified revenue into an executive summary."
     }
   ]
 }

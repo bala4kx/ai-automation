@@ -1,55 +1,65 @@
-# Task 3: AI Vision Invoice Scanner & Accounting Sync
+# Task 4 (Capstone): End-to-End Multi-Agent Enterprise Operations System
 
-An automated invoice scanning and accounting sync pipeline built for **Task 3** of the AI Automation & Agent Building internship. It reads receipt/invoice payloads, extracts structured accounting fields (`vendor`, `invoice_date`, `invoice_number`, `line_items`, `tax_amount`, `total_amount`) using OpenAI or Gemini Vision/LLM APIs (with a deterministic rule-based fallback), and logs every invoice to `invoice_log.csv` (representing Google Sheets).
+A 5-stage multi-agent enterprise operations pipeline built for **Task 4 (Capstone)** of the AI Automation & Agent Building internship. It orchestrates client intake classification, automated contract generation, payment webhook verification, Slack channel kickoff alerts, and weekly executive digest reporting.
 
-## Workflow Architecture
+## Multi-Agent Architecture
 
 ```text
-Google Drive / Gmail Watch PDF (sample_invoices.json)
+Client Intake (sample_clients.json)
         │
         ▼
-OpenAI / Gemini Vision Extract
+[1] Intake Agent (OpenAI / Gemini / Fallback)
         │
         ▼
-Parse JSON (vendor, date, number, line_items, tax, total)
+[2] Contract Agent ──► contracts/*.md
         │
         ▼
-Google Sheets Add Row (invoice_log.csv)
+[3] Payment Verification Agent (Webhook Status & Amount)
+        │
+        ▼
+[4] Slack Ops Agent ──► Slack Channel & Kickoff Alert
+        │
+        ▼
+[5] Executive Digest Agent ──► executive_digest.md
 ```
 
-- `invoice_scanner.py`: Main Python script (standard library only—no `pip install` required).
-- `sample_invoices.json`: 3 realistic business invoices (AWS cloud hosting, Figma SaaS, Dell workstation hardware).
-- `make_blueprint.json`: Reference Make.com scenario schema (`Google Drive / Gmail Watch PDF` → `OpenAI/Gemini Vision Extract` → `Parse JSON` → `Google Sheets Add Row`).
-- `invoice_log.csv`: Auto-generated accounting log created when `invoice_scanner.py` runs.
+- `capstone_ops.py`: Main 5-stage Python orchestrator (standard library only—no `pip install` required).
+- `sample_clients.json`: 3 realistic enterprise client onboarding payloads with payment webhook data.
+- `make_blueprint.json`: Reference Make.com multi-agent scenario schema.
+- `contracts/`: Auto-generated Markdown client onboarding agreements.
+- `executive_digest.md`: Auto-generated weekly executive summary.
 
 ## Setup & Run Instructions
 
 1. **Navigate to the project folder:**
    ```bash
-   cd task-3-invoice-scanner
+   cd task-4-capstone-ops
    ```
 
 2. **(Optional) Set environment variables:**
-   If no API key is set, `invoice_scanner.py` automatically uses its rule-based fallback mode.
+   If no API key is set, `capstone_ops.py` automatically uses its rule-based fallback mode.
    ```powershell
    $env:OPENAI_API_KEY="sk-..."
    # or
    $env:GEMINI_API_KEY="AIza..."
+   # Optional Slack webhook
+   $env:SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..."
    ```
 
-3. **Run the invoice scanner:**
+3. **Run the capstone pipeline:**
    ```bash
-   python invoice_scanner.py
+   python capstone_ops.py
    ```
 
 ## Environment Variables
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `OPENAI_API_KEY` | No | OpenAI API key for GPT-based invoice extraction. |
+| `OPENAI_API_KEY` | No | OpenAI API key for Intake Agent classification. |
 | `OPENAI_MODEL` | No | OpenAI model name (defaults to `gpt-4o-mini`). |
 | `GEMINI_API_KEY` | No | Google Gemini API key (used if `OPENAI_API_KEY` is unset). |
 | `GEMINI_MODEL` | No | Gemini model name (defaults to `gemini-2.0-flash`). |
+| `SLACK_WEBHOOK_URL` | No | Incoming Slack webhook URL; prints a terminal preview if unset. |
 
 ## Demo Screen-Recording
 

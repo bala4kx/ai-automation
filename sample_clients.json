@@ -1,0 +1,44 @@
+[
+  {
+    "client_id": "CL-2026-01",
+    "company": "Apex Global Logistics",
+    "contact_name": "Victoria Sterling",
+    "contact_email": "v.sterling@apexglobal.io",
+    "package": "Enterprise AI Ops Suite",
+    "contract_value_usd": 24000,
+    "scope": "Multi-region CRM automation, custom LLM routing, and dedicated Slack SLA.",
+    "payment_webhook": {
+      "transaction_id": "txn_9948102_apex",
+      "status": "succeeded",
+      "amount_usd": 24000
+    }
+  },
+  {
+    "client_id": "CL-2026-02",
+    "company": "Northstar HealthTech",
+    "contact_name": "Dr. Aris Thorne",
+    "contact_email": "athorne@northstarhealth.com",
+    "package": "Growth Automation Plan",
+    "contract_value_usd": 9500,
+    "scope": "Automated patient intake triage and billing reconciliation.",
+    "payment_webhook": {
+      "transaction_id": "txn_9948155_nstar",
+      "status": "succeeded",
+      "amount_usd": 9500
+    }
+  },
+  {
+    "client_id": "CL-2026-03",
+    "company": "Cobalt Retail Group",
+    "contact_name": "Liam O'Connor",
+    "contact_email": "liam@cobaltretail.co",
+    "package": "Starter Workflow Pack",
+    "contract_value_usd": 3500,
+    "scope": "Email triage and weekly executive reporting.",
+    "payment_webhook": {
+      "transaction_id": "txn_9948199_cobalt",
+      "status": "pending",
+      "amount_usd": 3500
+    }
+  }
+]
