@@ -1,58 +1,47 @@
 {
-  "name": "Task 1 - Multi-Source Lead Routing & Instant AI Qualification",
-  "description": "Reference Make.com workflow blueprint: ingests leads from Google Forms/Sheets, qualifies them with OpenAI or Gemini, parses structured JSON, logs to Airtable, and alerts Slack.",
+  "name": "Task 2 - Autonomous Customer Support & Intelligent Email Triage",
+  "description": "Reference Make.com scenario: watches Gmail for new support emails, classifies sentiment/urgency/category via OpenAI or Gemini, routes by urgency, queries a Knowledge Base, creates a Gmail draft, and alerts Slack for High-urgency tickets.",
   "flow": [
     {
       "id": 1,
-      "module": "google-sheets:watchRows",
-      "name": "Google Form / Sheets Trigger",
-      "description": "Watches for new inbound lead rows submitted via Google Form.",
-      "outputs": ["name", "email", "company", "company_size", "budget_and_details"]
+      "module": "google-email:watchEmails",
+      "name": "Gmail Watch Emails",
+      "description": "Triggers on new incoming customer support emails.",
+      "outputs": ["id", "from", "subject", "textPlain"]
     },
     {
       "id": 2,
       "module": "openai-gpt-3:CreateCompletion",
-      "name": "OpenAI / Gemini Qualification",
-      "description": "Evaluates lead fit and returns structured JSON (score, priority, talking_points).",
+      "name": "OpenAI / Gemini Classify",
+      "description": "Classifies sentiment (Positive/Neutral/Negative), urgency (High/Normal), and category (Billing/Technical/General).",
       "parameters": {
         "model": "gpt-4o-mini",
-        "response_format": "json_object",
-        "prompt": "Evaluate lead {{1.name}} at {{1.company}} ({{1.company_size}}): {{1.budget_and_details}}. Return JSON with score (1-10), priority (Hot|Warm|Cold), and talking_points (2 bullets)."
+        "response_format": "json_object"
       }
     },
     {
       "id": 3,
-      "module": "json:ParseJSON",
-      "name": "Parse JSON",
-      "description": "Parses the raw LLM JSON string into mappable Make.com fields.",
-      "input": "{{2.choices[].message.content}}",
-      "outputs": ["score", "priority", "talking_points[]"]
+      "module": "builtin:BasicRouter",
+      "name": "Router",
+      "description": "Routes all tickets to Knowledge Base + Gmail Draft, and High-urgency tickets to Slack Alert."
     },
     {
       "id": 4,
-      "module": "airtable:ActionCreateRecord",
-      "name": "Airtable CRM Sync",
-      "description": "Appends the qualified lead and AI insights to the Leads Tracker base.",
-      "mapping": {
-        "Name": "{{1.name}}",
-        "Email": "{{1.email}}",
-        "Company": "{{1.company}}",
-        "Company Size": "{{1.company_size}}",
-        "Score": "{{3.score}}",
-        "Priority": "{{3.priority}}",
-        "Talking Point 1": "{{3.talking_points[1]}}",
-        "Talking Point 2": "{{3.talking_points[2]}}"
-      }
+      "module": "google-sheets:filterRows",
+      "name": "Knowledge Base Lookup",
+      "description": "Searches support_kb.csv / Google Sheet for the best matching Standard_Answer by Category and keywords."
     },
     {
       "id": 5,
+      "module": "google-email:createDraft",
+      "name": "Gmail Create Draft",
+      "description": "Creates a polite, pre-filled reply draft in Gmail using the matched KB answer."
+    },
+    {
+      "id": 6,
       "module": "slack:CreateMessage",
-      "name": "Slack Sales Alert",
-      "description": "Sends a formatted notification to #sales-leads with priority badge and talking points.",
-      "mapping": {
-        "channel": "#sales-leads",
-        "text": "[{{3.priority}}] New Lead: {{1.name}} ({{1.company}}) - Score: {{3.score}}/10"
-      }
+      "name": "Slack Alert (High Urgency)",
+      "description": "Posts an immediate alert to #support-escalations when urgency == High."
     }
   ]
 }

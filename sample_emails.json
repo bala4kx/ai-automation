@@ -1,0 +1,20 @@
+[
+  {
+    "id": "EMAIL-101",
+    "from": "sarah.jenkins@apexretail.com",
+    "subject": "URGENT: Double charged on our annual enterprise invoice #INV-8842",
+    "body": "Hi Support Team, I just checked our corporate card statement and noticed we were billed twice for $2,400 on invoice #INV-8842 this morning. Please refund the duplicate charge immediately and send an updated receipt for our finance team."
+  },
+  {
+    "id": "EMAIL-102",
+    "from": "devon.brooks@cloudsync.dev",
+    "subject": "Webhook signature verification failing after v2.4 update",
+    "body": "Hello, since upgrading our integration to v2.4 yesterday, our webhook endpoint is returning 401 Invalid Signature errors even though our signing secret hasn't changed. Could you share how the HMAC header format changed or how to debug this?"
+  },
+  {
+    "id": "EMAIL-103",
+    "from": "priya.nair@greenleaf.org",
+    "subject": "Question about adding 3 new team seats",
+    "body": "Hi there! We're really enjoying the platform and would like to add 3 more team members to our workspace next week. How does prorated billing work when adding seats mid-cycle?"
+  }
+]

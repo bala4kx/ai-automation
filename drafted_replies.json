@@ -1,0 +1,44 @@
+[
+  {
+    "id": "EMAIL-101",
+    "from": "sarah.jenkins@apexretail.com",
+    "subject": "URGENT: Double charged on our annual enterprise invoice #INV-8842",
+    "classification": {
+      "sentiment": "Negative",
+      "urgency": "High",
+      "category": "Billing"
+    },
+    "classification_source": "rule_based_fallback",
+    "matched_kb_question": "How do I request a refund for a duplicate charge?",
+    "drafted_reply": "Hi Sarah Jenkins,\n\nThank you for reaching out regarding \"URGENT: Double charged on our annual enterprise invoice #INV-8842\".\n\nWe have prioritized your request as High urgency and escalated it to our on-call specialist.\n\nWe apologize for the duplicate charge. Our billing team has flagged the transaction for an immediate refund, which typically appears on your statement within 3-5 business days, and an updated receipt will be emailed to you.\n\nPlease let us know if you need any further assistance.\n\nBest regards,\nCustomer Support Team",
+    "processed_at_utc": "2026-12-23T13:44:19.387936+00:00"
+  },
+  {
+    "id": "EMAIL-102",
+    "from": "devon.brooks@cloudsync.dev",
+    "subject": "Webhook signature verification failing after v2.4 update",
+    "classification": {
+      "sentiment": "Negative",
+      "urgency": "Normal",
+      "category": "Technical"
+    },
+    "classification_source": "rule_based_fallback",
+    "matched_kb_question": "Why am I getting 401 Invalid Signature errors on webhooks?",
+    "drafted_reply": "Hi Devon Brooks,\n\nThank you for reaching out regarding \"Webhook signature verification failing after v2.4 update\".\n\nIn v2.4, webhook signatures use the `X-Signature-256` header with a `sha256=` prefix over the raw request body. Ensure your middleware reads the raw unparsed payload before verifying the HMAC.\n\nPlease let us know if you need any further assistance.\n\nBest regards,\nCustomer Support Team",
+    "processed_at_utc": "2026-12-23T13:44:19.389378+00:00"
+  },
+  {
+    "id": "EMAIL-103",
+    "from": "priya.nair@greenleaf.org",
+    "subject": "Question about adding 3 new team seats",
+    "classification": {
+      "sentiment": "Positive",
+      "urgency": "Normal",
+      "category": "Billing"
+    },
+    "classification_source": "rule_based_fallback",
+    "matched_kb_question": "How does prorated billing work when adding new team seats?",
+    "drafted_reply": "Hi Priya Nair,\n\nThank you for reaching out regarding \"Question about adding 3 new team seats\".\n\nWhen you add seats mid-cycle, you are only charged a prorated amount for the remaining days in your current billing period. You can add seats anytime under Settings > Billing > Team.\n\nPlease let us know if you need any further assistance.\n\nBest regards,\nCustomer Support Team",
+    "processed_at_utc": "2026-12-23T13:44:19.389378+00:00"
+  }
+]

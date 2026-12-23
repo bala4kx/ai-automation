@@ -1,63 +1,58 @@
-# Task 1: Multi-Source Lead Routing & Instant AI Qualification
+# Task 2: Autonomous Customer Support & Intelligent Email Triage
 
-An automated B2B lead qualification and routing pipeline built for **Task 1** of the AI Automation & Agent Building internship. It ingests inbound leads, scores them with an LLM (OpenAI or Gemini) or a built-in rule-based fallback, logs every qualified lead to `leads_tracker.csv` (representing an Airtable CRM), and dispatches formatted Slack alerts.
+An automated customer support triage pipeline built for **Task 2** of the AI Automation & Agent Building internship. It ingests incoming customer emails, classifies `sentiment`, `urgency`, and `category` using OpenAI or Gemini (with a deterministic rule-based fallback), matches the best standard answer from `support_kb.csv`, drafts polite replies to `drafted_replies.json`, and sends/previews Slack alerts for `High` urgency tickets.
 
 ## Workflow Architecture
 
 ```text
-Google Form / Sheets (sample_leads.json)
+Gmail Watch Emails (sample_emails.json)
         │
         ▼
-OpenAI / Gemini API (or Rule-Based Fallback)
+OpenAI / Gemini Classify (sentiment, urgency, category)
         │
         ▼
-Parse Structured JSON (score, priority, talking_points)
-        │
-        ├──► Airtable CRM (leads_tracker.csv)
-        └──► Slack Sales Channel (SLACK_WEBHOOK_URL / Terminal Preview)
+Router
+  ├──► Knowledge Base (support_kb.csv) ──► Gmail Create Draft (drafted_replies.json)
+  └──► [If Urgency == High] ─────────────► Slack Alert (SLACK_WEBHOOK_URL / Preview)
 ```
 
-- `lead_router.py`: Main Python pipeline (uses only the Python standard library—no `pip install` required).
-- `sample_leads.json`: 3 realistic B2B leads (Hot, Warm, and Cold).
-- `make_blueprint.json`: Reference Make.com scenario schema (`Google Form / Sheets` → `OpenAI / Gemini` → `Parse JSON` → `Airtable` → `Slack`).
-- `leads_tracker.csv`: Auto-generated CRM log created when `lead_router.py` runs.
+- `email_triage.py`: Main Python script (standard library only—no `pip install` required).
+- `sample_emails.json`: 3 realistic customer emails (1 urgent billing issue, 1 technical bug, 1 general question).
+- `support_kb.csv`: 6 FAQ rows (`Category`, `Question`, `Standard_Answer`).
+- `make_blueprint.json`: Reference Make.com scenario schema (`Gmail Watch Emails` → `OpenAI/Gemini Classify` → `Router` → `Knowledge Base` → `Gmail Create Draft` / `Slack Alert`).
+- `drafted_replies.json`: Auto-generated output containing classifications, matched KB questions, and drafted replies.
 
 ## Setup & Run Instructions
 
-1. **Clone or open the project folder:**
+1. **Navigate to the project folder:**
    ```bash
-   cd task-1-lead-routing
+   cd task-2-email-triage
    ```
 
-2. **(Optional) Configure environment variables:**
-   If no API key is provided, `lead_router.py` automatically uses its deterministic rule-based fallback mode.
-   ```bash
-   # PowerShell
+2. **(Optional) Set environment variables:**
+   If no API key is set, `email_triage.py` automatically uses its rule-based fallback mode.
+   ```powershell
    $env:OPENAI_API_KEY="sk-..."
    # or
    $env:GEMINI_API_KEY="AIza..."
-   # Optional Slack webhook
+   # Optional Slack webhook for High-urgency alerts
    $env:SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..."
    ```
 
-3. **Run the pipeline:**
+3. **Run the triage pipeline:**
    ```bash
-   python lead_router.py
+   python email_triage.py
    ```
-
-4. **Inspect the output:**
-   - Terminal prints the Slack alert previews (or webhook confirmation).
-   - `leads_tracker.csv` is created/appended with timestamps, scores, priorities, and talking points.
 
 ## Environment Variables
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `OPENAI_API_KEY` | No | OpenAI API key for GPT-based lead qualification. |
+| `OPENAI_API_KEY` | No | OpenAI API key for GPT-based email classification. |
 | `OPENAI_MODEL` | No | OpenAI model name (defaults to `gpt-4o-mini`). |
 | `GEMINI_API_KEY` | No | Google Gemini API key (used if `OPENAI_API_KEY` is unset). |
 | `GEMINI_MODEL` | No | Gemini model name (defaults to `gemini-2.0-flash`). |
-| `SLACK_WEBHOOK_URL` | No | Incoming Slack webhook URL; prints a terminal preview if unset. |
+| `SLACK_WEBHOOK_URL` | No | Incoming Slack webhook URL for High-urgency alerts; prints a terminal preview if unset. |
 
 ## Demo Screen-Recording
 

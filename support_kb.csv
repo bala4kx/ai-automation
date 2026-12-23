@@ -1,0 +1,7 @@
+Category,Question,Standard_Answer
+Billing,How do I request a refund for a duplicate charge?,"We apologize for the duplicate charge. Our billing team has flagged the transaction for an immediate refund, which typically appears on your statement within 3-5 business days, and an updated receipt will be emailed to you."
+Billing,How does prorated billing work when adding new team seats?,"When you add seats mid-cycle, you are only charged a prorated amount for the remaining days in your current billing period. You can add seats anytime under Settings > Billing > Team."
+Technical,Why am I getting 401 Invalid Signature errors on webhooks?,"In v2.4, webhook signatures use the `X-Signature-256` header with a `sha256=` prefix over the raw request body. Ensure your middleware reads the raw unparsed payload before verifying the HMAC."
+Technical,How do I reset my API key or rotate webhook secrets?,"You can rotate your API keys and webhook signing secrets in Settings > Developer > Credentials. Old secrets remain active for 24 hours to allow zero-downtime rotation."
+General,What are your standard support hours and SLA response times?,"Our standard support hours are Monday to Friday, 9:00 AM - 6:00 PM EST, with a 4-hour response SLA for Normal tickets and 30 minutes for High-urgency issues."
+General,Where can I find onboarding guides for new team members?,"You can access our interactive onboarding guides and video walkthroughs anytime in the Help Center under Getting Started."
