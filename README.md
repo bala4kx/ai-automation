@@ -1,66 +1,37 @@
-# Task 4 (Capstone): End-to-End Multi-Agent Enterprise Operations System
+# AI Automation & Agent Building Internship Portfolio
 
-A 5-stage multi-agent enterprise operations pipeline built for **Task 4 (Capstone)** of the AI Automation & Agent Building internship. It orchestrates client intake classification, automated contract generation, payment webhook verification, Slack channel kickoff alerts, and weekly executive digest reporting.
+**Repository:** [bala4kx/ai-automation](https://github.com/bala4kx/ai-automation)  
+**Program:** Datheon AI Automation & Agent Building Internship
 
-## Multi-Agent Architecture
+This repository contains 4 end-to-end AI automation and multi-agent workflow projects. Every project includes a zero-dependency Python 3 implementation (standard library only), sample datasets, generated outputs, a reference Make.com scenario blueprint (`make_blueprint.json`), and a deterministic rule-based fallback so every script runs out-of-the-box even without API keys.
 
-```text
-Client Intake (sample_clients.json)
-        │
-        ▼
-[1] Intake Agent (OpenAI / Gemini / Fallback)
-        │
-        ▼
-[2] Contract Agent ──► contracts/*.md
-        │
-        ▼
-[3] Payment Verification Agent (Webhook Status & Amount)
-        │
-        ▼
-[4] Slack Ops Agent ──► Slack Channel & Kickoff Alert
-        │
-        ▼
-[5] Executive Digest Agent ──► executive_digest.md
-```
+## Projects Overview
 
-- `capstone_ops.py`: Main 5-stage Python orchestrator (standard library only—no `pip install` required).
-- `sample_clients.json`: 3 realistic enterprise client onboarding payloads with payment webhook data.
-- `make_blueprint.json`: Reference Make.com multi-agent scenario schema.
-- `contracts/`: Auto-generated Markdown client onboarding agreements.
-- `executive_digest.md`: Auto-generated weekly executive summary.
+| Task | Project | Main Script | Key Inputs & Outputs | Demo Recording |
+| :--- | :--- | :--- | :--- | :--- |
+| **Task 1** | Multi-Source Lead Routing & AI Qualification | [`lead_router.py`](lead_router.py) | `sample_leads.json` → Slack alert preview | `[Add Demo Link]` |
+| **Task 2** | Autonomous Customer Support & Intelligent Email Triage | [`email_triage.py`](email_triage.py) | `sample_emails.json`, `support_kb.csv` → `drafted_replies.json` | `[Add Demo Link]` |
+| **Task 3** | AI Vision Invoice Scanner & Accounting Sync | [`invoice_scanner.py`](invoice_scanner.py) | `sample_invoices.json` → `invoice_log.csv` | `[Add Demo Link]` |
+| **Task 4 (Capstone)** | End-to-End Multi-Agent Enterprise Operations System | [`capstone_ops.py`](capstone_ops.py) | `sample_clients.json` → `executive_digest.md` | `[Add Demo Link]` |
 
-## Setup & Run Instructions
+## Tech Stack
 
-1. **Navigate to the project folder:**
-   ```bash
-   cd task-4-capstone-ops
-   ```
+- **Language:** Python 3.12+ (standard library only—no `pip install` required)
+- **LLM & Vision APIs:** OpenAI (`gpt-4o-mini`) & Google Gemini (`gemini-2.0-flash`) via REST, with automatic rule-based fallback
+- **Workflow Orchestration:** Make.com reference blueprint (`make_blueprint.json`)
+- **Integrations & Outputs:** CSV/JSON CRM & accounting logs, Markdown contract generation, Slack webhook alerts (with terminal preview fallback)
 
-2. **(Optional) Set environment variables:**
-   If no API key is set, `capstone_ops.py` automatically uses its rule-based fallback mode.
-   ```powershell
-   $env:OPENAI_API_KEY="sk-..."
-   # or
-   $env:GEMINI_API_KEY="AIza..."
-   # Optional Slack webhook
-   $env:SLACK_WEBHOOK_URL="https://hooks.slack.com/services/..."
-   ```
+## Quick Start (Run Locally)
 
-3. **Run the capstone pipeline:**
-   ```bash
-   python capstone_ops.py
-   ```
+```powershell
+# Task 1: Lead Routing
+python lead_router.py
 
-## Environment Variables
+# Task 2: Email Triage
+python email_triage.py
 
-| Variable | Required | Description |
-| :--- | :--- | :--- |
-| `OPENAI_API_KEY` | No | OpenAI API key for Intake Agent classification. |
-| `OPENAI_MODEL` | No | OpenAI model name (defaults to `gpt-4o-mini`). |
-| `GEMINI_API_KEY` | No | Google Gemini API key (used if `OPENAI_API_KEY` is unset). |
-| `GEMINI_MODEL` | No | Gemini model name (defaults to `gemini-2.0-flash`). |
-| `SLACK_WEBHOOK_URL` | No | Incoming Slack webhook URL; prints a terminal preview if unset. |
+# Task 3: Invoice Scanner
+python invoice_scanner.py
 
-## Demo Screen-Recording
-
-- **Demo Video Link:** `[Add your Loom / Google Drive / YouTube screen-recording link here]`
+# Task 4: Capstone Multi-Agent Ops
+python capstone_ops.py
