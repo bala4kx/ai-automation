@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Elena Rostova",
+    "email": "elena.rostova@vanguardlogistics.io",
+    "company": "Vanguard Logistics",
+    "company_size": "250-500 employees",
+    "budget_and_details": "Budget approved for $45,000/yr. Looking to deploy an automated multi-channel lead qualification and CRM routing pipeline across 12 regional sales teams before Q2. Ready for a technical demo this week."
+  },
+  {
+    "name": "Marcus Chen",
+    "email": "mchen@brightleafdental.com",
+    "company": "BrightLeaf Dental Group",
+    "company_size": "35-50 employees",
+    "budget_and_details": "Exploring automation tools to organize inbound patient and B2B partner inquiries. Estimated budget around $500-$800/month, hoping to implement something in the next 2 to 3 months."
+  },
+  {
+    "name": "Samira Patel",
+    "email": "samira@craftbrewstudio.co",
+    "company": "CraftBrew Studio",
+    "company_size": "3 employees",
+    "budget_and_details": "Just browsing for free tools or templates to learn how AI lead scoring works. No current budget or timeline."
+  }
+]

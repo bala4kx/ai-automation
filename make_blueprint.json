@@ -1,0 +1,58 @@
+{
+  "name": "Task 1 - Multi-Source Lead Routing & Instant AI Qualification",
+  "description": "Reference Make.com workflow blueprint: ingests leads from Google Forms/Sheets, qualifies them with OpenAI or Gemini, parses structured JSON, logs to Airtable, and alerts Slack.",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:watchRows",
+      "name": "Google Form / Sheets Trigger",
+      "description": "Watches for new inbound lead rows submitted via Google Form.",
+      "outputs": ["name", "email", "company", "company_size", "budget_and_details"]
+    },
+    {
+      "id": 2,
+      "module": "openai-gpt-3:CreateCompletion",
+      "name": "OpenAI / Gemini Qualification",
+      "description": "Evaluates lead fit and returns structured JSON (score, priority, talking_points).",
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "response_format": "json_object",
+        "prompt": "Evaluate lead {{1.name}} at {{1.company}} ({{1.company_size}}): {{1.budget_and_details}}. Return JSON with score (1-10), priority (Hot|Warm|Cold), and talking_points (2 bullets)."
+      }
+    },
+    {
+      "id": 3,
+      "module": "json:ParseJSON",
+      "name": "Parse JSON",
+      "description": "Parses the raw LLM JSON string into mappable Make.com fields.",
+      "input": "{{2.choices[].message.content}}",
+      "outputs": ["score", "priority", "talking_points[]"]
+    },
+    {
+      "id": 4,
+      "module": "airtable:ActionCreateRecord",
+      "name": "Airtable CRM Sync",
+      "description": "Appends the qualified lead and AI insights to the Leads Tracker base.",
+      "mapping": {
+        "Name": "{{1.name}}",
+        "Email": "{{1.email}}",
+        "Company": "{{1.company}}",
+        "Company Size": "{{1.company_size}}",
+        "Score": "{{3.score}}",
+        "Priority": "{{3.priority}}",
+        "Talking Point 1": "{{3.talking_points[1]}}",
+        "Talking Point 2": "{{3.talking_points[2]}}"
+      }
+    },
+    {
+      "id": 5,
+      "module": "slack:CreateMessage",
+      "name": "Slack Sales Alert",
+      "description": "Sends a formatted notification to #sales-leads with priority badge and talking points.",
+      "mapping": {
+        "channel": "#sales-leads",
+        "text": "[{{3.priority}}] New Lead: {{1.name}} ({{1.company}}) - Score: {{3.score}}/10"
+      }
+    }
+  ]
+}
