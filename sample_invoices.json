@@ -1,0 +1,14 @@
+[
+  {
+    "source_file": "aws_invoice_nov2026.pdf",
+    "raw_text": "Amazon Web Services, Inc.\nInvoice Number: INV-AWS-90421\nInvoice Date: 2026-11-30\nBill To: Acme Automation Labs\nLine Items:\n- EC2 Compute Instances (us-east-1): $412.50\n- S3 Storage & Data Transfer: $68.00\nSubtotal: $480.50\nTax (8.0%): $38.44\nTotal Amount: $518.94"
+  },
+  {
+    "source_file": "figma_enterprise_dec2026.pdf",
+    "raw_text": "Figma, Inc.\nReceipt / Invoice #: FGM-2026-7731\nDate: 2026-12-05\nItems:\n- Organization Plan (8 seats x $45.00): $360.00\n- FigJam Add-on (8 seats x $5.00): $40.00\nSubtotal: $400.00\nTax: $32.00\nTotal: $432.00"
+  },
+  {
+    "source_file": "dell_workstation_receipt.jpg",
+    "raw_text": "Dell Technologies Direct\nInvoice No: DL-558102\nDate: 2026-12-12\nItems:\n- Dell UltraSharp 27 4K Monitor: $549.00\n- USB-C Docking Station WD19S: $189.00\nSubtotal: $738.00\nSales Tax: $59.04\nAmount Paid / Total: $797.04"
+  }
+]

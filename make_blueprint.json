@@ -1,19 +1,19 @@
 {
-  "name": "Task 2 - Autonomous Customer Support & Intelligent Email Triage",
-  "description": "Reference Make.com scenario: watches Gmail for new support emails, classifies sentiment/urgency/category via OpenAI or Gemini, routes by urgency, queries a Knowledge Base, creates a Gmail draft, and alerts Slack for High-urgency tickets.",
+  "name": "Task 3 - AI Vision Invoice Scanner & Accounting Sync",
+  "description": "Reference Make.com scenario: watches Google Drive or Gmail for incoming PDF/image invoices, extracts structured fields via OpenAI/Gemini Vision, parses JSON, and appends a row to Google Sheets.",
   "flow": [
     {
       "id": 1,
-      "module": "google-email:watchEmails",
-      "name": "Gmail Watch Emails",
-      "description": "Triggers on new incoming customer support emails.",
-      "outputs": ["id", "from", "subject", "textPlain"]
+      "module": "google-drive:watchFiles",
+      "name": "Google Drive / Gmail Watch PDF",
+      "description": "Triggers when a new invoice PDF or receipt image is uploaded to the Invoices folder or received via email.",
+      "outputs": ["fileId", "fileName", "data"]
     },
     {
       "id": 2,
-      "module": "openai-gpt-3:CreateCompletion",
-      "name": "OpenAI / Gemini Classify",
-      "description": "Classifies sentiment (Positive/Neutral/Negative), urgency (High/Normal), and category (Billing/Technical/General).",
+      "module": "openai-gpt-3:CreateCompletionWithVision",
+      "name": "OpenAI / Gemini Vision Extract",
+      "description": "Extracts vendor, invoice_date, invoice_number, line_items, tax_amount, and total_amount as structured JSON.",
       "parameters": {
         "model": "gpt-4o-mini",
         "response_format": "json_object"
@@ -21,27 +21,25 @@
     },
     {
       "id": 3,
-      "module": "builtin:BasicRouter",
-      "name": "Router",
-      "description": "Routes all tickets to Knowledge Base + Gmail Draft, and High-urgency tickets to Slack Alert."
+      "module": "json:ParseJSON",
+      "name": "Parse JSON",
+      "description": "Parses the Vision API JSON output into mappable fields.",
+      "outputs": ["vendor", "invoice_date", "invoice_number", "line_items[]", "tax_amount", "total_amount"]
     },
     {
       "id": 4,
-      "module": "google-sheets:filterRows",
-      "name": "Knowledge Base Lookup",
-      "description": "Searches support_kb.csv / Google Sheet for the best matching Standard_Answer by Category and keywords."
-    },
-    {
-      "id": 5,
-      "module": "google-email:createDraft",
-      "name": "Gmail Create Draft",
-      "description": "Creates a polite, pre-filled reply draft in Gmail using the matched KB answer."
-    },
-    {
-      "id": 6,
-      "module": "slack:CreateMessage",
-      "name": "Slack Alert (High Urgency)",
-      "description": "Posts an immediate alert to #support-escalations when urgency == High."
+      "module": "google-sheets:addRow",
+      "name": "Google Sheets Add Row",
+      "description": "Appends the extracted invoice record to the Accounting Log spreadsheet.",
+      "mapping": {
+        "Source File": "{{1.fileName}}",
+        "Vendor": "{{3.vendor}}",
+        "Invoice Date": "{{3.invoice_date}}",
+        "Invoice Number": "{{3.invoice_number}}",
+        "Line Items": "{{join(3.line_items; ' | ')}}",
+        "Tax Amount": "{{3.tax_amount}}",
+        "Total Amount": "{{3.total_amount}}"
+      }
     }
   ]
 }
